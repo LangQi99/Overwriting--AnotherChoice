@@ -140,7 +140,8 @@
         baseUrl: 'https://api.deepseek.com',
         key: '',
         model: 'deepseek-chat',
-        timeout: 45,
+        // 完整覆写会经过多轮模型调用；45 秒会在正常生成尚未结束时提前取消。
+        timeout: 120,
         connected: false,
         checkedAt: null
       },

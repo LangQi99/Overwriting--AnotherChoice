@@ -82,7 +82,7 @@
     return {
       base_url: ai.baseUrl || 'https://api.deepseek.com',
       model: ai.model || 'deepseek-chat',
-      timeout: Math.max(10, Math.min(120, parseInt(ai.timeout, 10) || 45))
+      timeout: Math.max(10, Math.min(120, parseInt(ai.timeout, 10) || 120))
     };
   }
 
@@ -90,7 +90,7 @@
     options = options || {};
     var ai = (OW.Store.get() || {}).ai || {};
     var controller = options.controller || new AbortController();
-    var timeout = Math.max(10, Math.min(120, parseInt(ai.timeout, 10) || 45)) * 1000;
+    var timeout = Math.max(10, Math.min(120, parseInt(ai.timeout, 10) || 120)) * 1000;
     var timer = w.setTimeout(function () { controller.abort('timeout'); }, timeout);
     return w.fetch(BACKEND + path, {
       method: options.method || 'POST',
