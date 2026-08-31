@@ -179,6 +179,9 @@
       for (var k in f) if (!(k in S)) S[k] = f[k];
       S.ai = S.ai || {};
       for (var ak in f.ai) if (!(ak in S.ai)) S.ai[ak] = f.ai[ak];
+      // 旧版默认值为 45 秒，完整覆写的多轮模型调用常会超过它。
+      // 45 是历史默认值而非用户显式配置，升级时统一迁移到当前默认值。
+      if (S.ai.timeout === 45) S.ai.timeout = f.ai.timeout;
       // v1 只用 "demo" 作为占位模型；v1.2 开始它不是可调用的真实模型名。
       if (S.ai.model === 'demo') S.ai.model = f.ai.model;
       S.books.forEach(normalizeBook);
